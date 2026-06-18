@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik Rallabandi · QA Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1A6FD4;
+    --green-light: #EAF2FB;
+    --green-mid: #5BA3E8;
+    --green-dark: #0C3D7A;
+    --green-deep: #042C53;
+    --ink: #0d1f3c;
+    --ink-muted: #1e3a5f;
+    --ink-faint: #4a6fa5;
+    --surface: #ddeeff;
+    --card: #ffffff;
+    --border: rgba(26,111,212,0.18);
+    --border-hover: rgba(26,111,212,0.35);
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0f0ee;
+      --ink-muted: #aaa;
+      --ink-faint: #666;
+      --surface: #111110;
+      --card: #1a1a18;
+      --border: rgba(255,255,255,0.09);
+      --green-light: #0a1e3d;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: #ffffff;
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(221,238,255,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  @media (prefers-color-scheme: dark) {
+    nav { background: rgba(17,17,16,0.85); }
+  }
+  .nav-logo {
+    font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--ink-muted); text-decoration: none; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500; color: var(--green);
+    border: 1px solid var(--green); border-radius: 20px;
+    padding: 6px 18px; text-decoration: none; transition: all .2s;
+  }
+  .nav-cta:hover { background: var(--green); color: #fff; }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .hero {
+    padding: 120px 0 80px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .07em;
+    color: var(--green); background: var(--green-light);
+    padding: 5px 12px; border-radius: 4px; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px; background: var(--green);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px); font-weight: 700; line-height: 1.05;
+    letter-spacing: -.02em; margin-bottom: .5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero h1 .name-first { color: var(--green); }
+  .hero-sub {
+    font-size: 18px; color: var(--ink-muted); margin-bottom: 2rem; font-weight: 400;
+    max-width: 520px;
+  }
+  .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; padding: 8px 16px; border-radius: 24px;
+    border: 0.5px solid var(--border); color: var(--ink-muted);
+    text-decoration: none; background: var(--card);
+    transition: all .2s; font-weight: 500;
+  }
+  .pill i { font-size: 14px; color: var(--green); }
+  .pill:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+
+  /* STATS */
+  .stats {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    padding: 2.5rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+  }
+  .stat {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 20px 14px; text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .stat:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .stat-num {
+    font-family: var(--mono); font-size: 26px; font-weight: 500;
+    color: var(--green); line-height: 1;
+  }
+  .stat-label { font-size: 11px; color: var(--ink-faint); margin-top: 6px; line-height: 1.4; }
+
+  /* SECTION HEADERS */
+  .section { padding: 3rem 0; border-bottom: 0.5px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-faint); font-weight: 500;
+  }
+  .section-line { flex: 1; height: 0.5px; background: var(--border); }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .exp-card:hover { border-color: var(--border-hover); box-shadow: 0 4px 24px rgba(26,111,212,.06); }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(to bottom, var(--green), var(--green-mid));
+    border-radius: 3px 0 0 3px;
+  }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .exp-role { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .exp-company { font-size: 14px; color: var(--green); font-weight: 500; margin-top: 3px; }
+  .exp-badge {
+    font-family: var(--mono); font-size: 11px; color: var(--green-dark);
+    background: var(--green-light); padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    font-size: 14px; color: var(--ink-muted); padding: 4px 0 4px 18px;
+    position: relative; line-height: 1.6;
+  }
+  .exp-list li::before {
+    content: '›'; position: absolute; left: 0; color: var(--green); font-weight: 700; font-size: 16px;
+  }
+  .exp-highlight {
+    display: inline-block; background: var(--green-light);
+    color: var(--green-dark); font-weight: 500; font-size: 13px;
+    padding: 2px 8px; border-radius: 4px; font-family: var(--mono);
+  }
+
+  /* PROJECT */
+  .project-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem 2rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .project-card:hover { border-color: var(--border-hover); box-shadow: 0 4px 24px rgba(26,111,212,.06); }
+  .proj-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+  .proj-icon {
+    width: 48px; height: 48px; background: var(--green-light);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .proj-icon i { font-size: 22px; color: var(--green-dark); }
+  .proj-title { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .proj-subtitle { font-size: 13px; color: var(--ink-faint); margin-top: 3px; }
+  .proj-body { font-size: 14px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 16px; }
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .chip {
+    font-size: 12px; font-family: var(--mono); color: var(--green-dark);
+    background: var(--green-light); padding: 4px 10px; border-radius: 5px; font-weight: 500;
+  }
+  .proj-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+  .proj-stat { font-size: 13px; color: var(--ink-muted); }
+  .proj-stat strong { color: var(--green); font-family: var(--mono); }
+  .github-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--card);
+    background: var(--green); border: none; border-radius: 8px;
+    padding: 10px 20px; text-decoration: none; margin-top: 16px;
+    transition: background .2s, transform .2s;
+  }
+  .github-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+  .skill-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .skill-icon {
+    width: 36px; height: 36px; background: var(--green-light);
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .skill-icon i { font-size: 18px; color: var(--green-dark); }
+  .skill-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 11px; font-family: var(--mono); background: #ffffff;
+    color: var(--ink-faint); padding: 3px 8px; border-radius: 4px;
+    border: 0.5px solid var(--border);
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    display: flex; align-items: flex-start; gap: 18px;
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem 2rem;
+    transition: border-color .2s;
+  }
+  .edu-card:hover { border-color: var(--border-hover); }
+  .edu-icon {
+    width: 52px; height: 52px; background: var(--green-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .edu-icon i { font-size: 24px; color: var(--green-dark); }
+  .edu-degree { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .edu-school { font-size: 14px; color: var(--green); font-weight: 500; margin-bottom: 4px; }
+  .edu-meta { font-size: 13px; color: var(--ink-faint); font-family: var(--mono); }
+  .edu-cgpa {
+    display: inline-block; background: var(--green-light); color: var(--green-dark);
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    padding: 3px 10px; border-radius: 5px; margin-top: 8px;
+  }
+
+  /* MENTOR */
+  .mentor-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 14px; margin-top: 12px;
+  }
+  .mentor-icon {
+    width: 40px; height: 40px; background: var(--green-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mentor-icon i { font-size: 20px; color: var(--green-dark); }
+  .mentor-role { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .mentor-place { font-size: 12px; color: var(--ink-faint); font-family: var(--mono); margin-top: 2px; }
+
+  /* AVAILABILITY */
+  .avail-section { padding: 3rem 0; }
+  .avail-banner {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--green-light); border: 1px solid rgba(26,111,212,.2);
+    border-radius: 14px; padding: 1.5rem 2rem;
+  }
+  .avail-dot {
+    width: 10px; height: 10px; background: var(--green);
+    border-radius: 50%; flex-shrink: 0; animation: pulse 2s infinite;
+  }
+  .avail-text { font-size: 15px; color: var(--green-dark); font-weight: 500; }
+  .avail-cta {
+    margin-left: auto; font-size: 13px; font-weight: 600;
+    color: var(--card); background: var(--green);
+    border-radius: 8px; padding: 9px 20px; text-decoration: none;
+    white-space: nowrap; transition: background .2s;
+  }
+  .avail-cta:hover { background: var(--green-dark); }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border); padding: 2rem 0;
+    text-align: center; font-size: 13px; color: var(--ink-faint);
+  }
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* QA TOOLS BACKGROUND */
+  .qa-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .qa-bg svg { width: 100%; height: 100%; }
+  .container, nav, footer { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- QA TOOLS BACKGROUND -->
+<div class="qa-bg" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .qa-icon { fill: none; stroke: rgba(26,111,212,0.10); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .qa-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: rgba(26,111,212,0.12); font-weight: 500; }
+      .qa-box { fill: rgba(26,111,212,0.04); stroke: rgba(26,111,212,0.09); stroke-width: 1; rx: 6; }
+    </style>
+  </defs>
+
+  <!-- PLAYWRIGHT logo-style bug icon top-left -->
+  <g transform="translate(60,80) rotate(-12)">
+    <circle cx="0" cy="0" r="22" class="qa-icon"/>
+    <circle cx="0" cy="0" r="12" class="qa-icon"/>
+    <line x1="0" y1="-22" x2="0" y2="-38" class="qa-icon"/>
+    <line x1="0" y1="22" x2="0" y2="38" class="qa-icon"/>
+    <line x1="-22" y1="0" x2="-38" y2="0" class="qa-icon"/>
+    <line x1="22" y1="0" x2="38" y2="0" class="qa-icon"/>
+    <text x="10" y="60" class="qa-label">playwright</text>
+  </g>
+
+  <!-- Terminal / CLI block top-right -->
+  <g transform="translate(1280,60)">
+    <rect x="-80" y="0" width="160" height="90" rx="8" class="qa-box"/>
+    <circle cx="-60" cy="15" r="5" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.12);stroke-width:1"/>
+    <circle cx="-44" cy="15" r="5" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.12);stroke-width:1"/>
+    <circle cx="-28" cy="15" r="5" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.12);stroke-width:1"/>
+    <line x1="-68" y1="28" x2="60" y2="28" style="stroke:rgba(26,111,212,0.08);stroke-width:1"/>
+    <text x="-68" y="46" class="qa-label">&gt; npx playwright test</text>
+    <text x="-68" y="60" class="qa-label">  ✓ 500 tests passed</text>
+    <text x="-68" y="74" class="qa-label">  ⏱ 2.4s (parallel)</text>
+  </g>
+
+  <!-- JIRA ticket icon mid-left -->
+  <g transform="translate(40,320) rotate(8)">
+    <rect x="0" y="0" width="90" height="110" rx="6" class="qa-box"/>
+    <rect x="8" y="8" width="30" height="8" rx="3" style="fill:rgba(26,111,212,0.08);stroke:none"/>
+    <text x="8" y="30" class="qa-label">BUG-247</text>
+    <text x="8" y="44" class="qa-label" style="font-size:9px">Critical · Open</text>
+    <line x1="8" y1="54" x2="82" y2="54" style="stroke:rgba(26,111,212,0.07);stroke-width:1"/>
+    <text x="8" y="68" class="qa-label" style="font-size:9px">Login flow fails</text>
+    <text x="8" y="80" class="qa-label" style="font-size:9px">on Safari 17</text>
+    <text x="8" y="100" class="qa-label">JIRA</text>
+  </g>
+
+  <!-- Test case checklist mid-right -->
+  <g transform="translate(1330,280) rotate(-6)">
+    <rect x="-100" y="0" width="130" height="130" rx="6" class="qa-box"/>
+    <text x="-88" y="20" class="qa-label">Test Cases</text>
+    <line x1="-88" y1="28" x2="20" y2="28" style="stroke:rgba(26,111,212,0.07);stroke-width:1"/>
+    <rect x="-88" y="36" width="9" height="9" rx="2" class="qa-box"/>
+    <text x="-74" y="45" class="qa-label" style="font-size:9px">Login smoke</text>
+    <rect x="-88" y="52" width="9" height="9" rx="2" class="qa-box"/>
+    <text x="-74" y="61" class="qa-label" style="font-size:9px">Cart flow E2E</text>
+    <rect x="-88" y="68" width="9" height="9" rx="2" class="qa-box"/>
+    <text x="-74" y="77" class="qa-label" style="font-size:9px">Payment API</text>
+    <rect x="-88" y="84" width="9" height="9" rx="2" class="qa-box"/>
+    <text x="-74" y="93" class="qa-label" style="font-size:9px">Regression suite</text>
+    <text x="-88" y="118" class="qa-label">500 / 500 ✓</text>
+  </g>
+
+  <!-- GitHub branch diagram bottom-left -->
+  <g transform="translate(80,680)">
+    <circle cx="0" cy="0" r="7" class="qa-icon"/>
+    <circle cx="0" cy="-50" r="7" class="qa-icon"/>
+    <circle cx="50" cy="-25" r="7" class="qa-icon"/>
+    <line x1="0" y1="-7" x2="0" y2="-43" class="qa-icon"/>
+    <path d="M0,-7 Q25,-7 50,-25" class="qa-icon" fill="none"/>
+    <path d="M0,-43 Q25,-43 50,-25" class="qa-icon" fill="none"/>
+    <text x="65" y="-21" class="qa-label">main</text>
+    <text x="10" y="4" class="qa-label">feature/tests</text>
+    <text x="-20" y="-60" class="qa-label">GitHub</text>
+  </g>
+
+  <!-- Allure report bar chart bottom-right -->
+  <g transform="translate(1240,700)">
+    <text x="0" y="-10" class="qa-label">Allure Report</text>
+    <rect x="0" y="-70" width="18" height="70" rx="3" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.10);stroke-width:1"/>
+    <rect x="24" y="-90" width="18" height="90" rx="3" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.10);stroke-width:1"/>
+    <rect x="48" y="-55" width="18" height="55" rx="3" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.10);stroke-width:1"/>
+    <rect x="72" y="-80" width="18" height="80" rx="3" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.10);stroke-width:1"/>
+    <rect x="96" y="-100" width="18" height="100" rx="3" style="fill:rgba(26,111,212,0.07);stroke:rgba(26,111,212,0.10);stroke-width:1"/>
+    <text x="0" y="14" class="qa-label" style="font-size:9px">Mon Tue Wed Thu Fri</text>
+  </g>
+
+  <!-- Zephyr test cycle top-center -->
+  <g transform="translate(720,50)">
+    <circle cx="0" cy="0" r="30" class="qa-icon"/>
+    <path d="M-15,-10 L15,-10 L0,10 Z" class="qa-icon"/>
+    <text x="-24" y="48" class="qa-label">Zephyr Cycle</text>
+    <text x="-20" y="60" class="qa-label" style="font-size:9px">Sprint 14 · 100%</text>
+  </g>
+
+  <!-- TypeScript code snippet center-left -->
+  <g transform="translate(30,520)">
+    <rect x="0" y="0" width="140" height="80" rx="6" class="qa-box"/>
+    <text x="8" y="16" class="qa-label" style="font-size:9px">test.ts</text>
+    <line x1="0" y1="22" x2="140" y2="22" style="stroke:rgba(26,111,212,0.07);stroke-width:1"/>
+    <text x="8" y="36" class="qa-label" style="font-size:9px">test('login flow',</text>
+    <text x="8" y="49" class="qa-label" style="font-size:9px">  async ({ page })</text>
+    <text x="8" y="62" class="qa-label" style="font-size:9px">  =&gt; { await page</text>
+    <text x="8" y="75" class="qa-label" style="font-size:9px">  .goto('/login'); }</text>
+  </g>
+
+  <!-- API shield icon center-right -->
+  <g transform="translate(1380,500) rotate(10)">
+    <path d="M0,-40 L30,-20 L30,15 Q30,35 0,45 Q-30,35 -30,15 L-30,-20 Z" class="qa-icon"/>
+    <text x="-12" y="4" class="qa-label">API</text>
+    <text x="-18" y="65" class="qa-label">REST API</text>
+  </g>
+
+  <!-- POM structure diagram bottom-center -->
+  <g transform="translate(680,800)">
+    <rect x="-50" y="-30" width="100" height="24" rx="4" class="qa-box"/>
+    <text x="-36" y="-13" class="qa-label" style="font-size:9px">BasePage.ts</text>
+    <line x1="-20" y1="0" x2="-50" y2="24" style="stroke:rgba(26,111,212,0.09);stroke-width:1"/>
+    <line x1="20" y1="0" x2="50" y2="24" style="stroke:rgba(26,111,212,0.09);stroke-width:1"/>
+    <rect x="-90" y="24" width="80" height="22" rx="4" class="qa-box"/>
+    <text x="-82" y="38" class="qa-label" style="font-size:9px">LoginPage.ts</text>
+    <rect x="10" y="24" width="80" height="22" rx="4" class="qa-box"/>
+    <text x="18" y="38" class="qa-label" style="font-size:9px">CartPage.ts</text>
+    <text x="-20" y="62" class="qa-label">Page Object Model</text>
+  </g>
+
+  <!-- floating dots grid -->
+  <g opacity="0.4">
+    <circle cx="200" cy="200" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="280" cy="160" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="360" cy="220" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="440" cy="180" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="520" cy="240" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="600" cy="190" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="850" cy="160" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="920" cy="210" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="1000" cy="175" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="1080" cy="230" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="1160" cy="185" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="200" cy="600" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="300" cy="640" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="400" cy="610" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="900" cy="580" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="1000" cy="620" r="2" style="fill:rgba(26,111,212,0.15)"/>
+    <circle cx="1100" cy="590" r="2" style="fill:rgba(26,111,212,0.15)"/>
+  </g>
+</svg>
+</div>
+
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">K<span>.</span>Rallabandi</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <a href="mailto:karthikr9630@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Available for full-time roles</div>
+    <h1><span class="name-first">Karthik</span><br><em>Rallabandi</em></h1>
+    <p class="hero-sub">Playwright Automation Engineer specialising in end-to-end test frameworks, API validation, and defect lifecycle management.</p>
+    <div class="hero-links">
+      <a href="mailto:karthikr9630@gmail.com" class="pill"><i class="fas fa-envelope"></i>karthikr9630@gmail.com</a>
+      <a href="https://github.com/Karthik9630" target="_blank" class="pill"><i class="fab fa-github"></i>Karthik9630</a>
+      <a href="https://linkedin.com/in/rallabandi-karthik" target="_blank" class="pill"><i class="fab fa-linkedin"></i>rallabandi-karthik</a>
+      <span class="pill"><i class="fas fa-phone"></i>+91 934143655</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">months experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">250+</div>
+      <div class="stat-label">bugs raised</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500</div>
+      <div class="stat-label">test cases</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500</div>
+      <div class="stat-label">test scripts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">pass rate</div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <span class="section-label">Experience</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">QA Automation Intern</div>
+          <div class="exp-company">MantraCare &middot; Delhi</div>
+        </div>
+        <div class="exp-badge">Oct 2025 – Present</div>
+      </div>
+      <ul class="exp-list">
+        <li>Built a modular, scalable Playwright automation framework using TypeScript and Page Object Model (POM) with reusable utilities</li>
+        <li>Implemented parallel execution — reduced test execution time by <span class="exp-highlight">40%</span></li>
+        <li>Automated key workflows: login, product catalogue, cart operations, payment flows, and order management</li>
+        <li>Raised and tracked <span class="exp-highlight">250+ bugs</span> in JIRA; improved defect leakage through early detection</li>
+        <li>Managed test cycles in Zephyr; contributed to Agile ceremonies and faster sprint deliveries</li>
+        <li>Performed functional, UI, smoke, regression, and compatibility testing across web applications</li>
+        <li>Created detailed bug reports and executed 500+ manual test cases based on requirements and user stories</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-label">Featured Project</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-icon"><i class="fas fa-flask"></i></div>
+        <div>
+          <div class="proj-title">Playwright Automation Framework</div>
+          <div class="proj-subtitle">End-to-end QA framework · TypeScript + POM · Web & Mobile</div>
+        </div>
+      </div>
+      <p class="proj-body">
+        A production-ready, full-stack automation suite built from the ground up. Covers UI regression, smoke flows, API validation, and visual tracing. Designed with reusability and scalability in mind — parallel test runs, environment-specific configs, and rich Allure/HTML reporting built in. Extended coverage to mobile apps on both iOS and Android, surfacing 50+ critical and major defects across platforms.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">Playwright</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Page Object Model</span>
+        <span class="chip">Allure Reports</span>
+        <span class="chip">HTML Reports</span>
+        <span class="chip">API Testing</span>
+        <span class="chip">Parallel Execution</span>
+        <span class="chip">iOS &amp; Android</span>
+        <span class="chip">Screenshots &amp; Tracing</span>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-stat"><strong>50+</strong> critical/major bugs found</div>
+        <div class="proj-stat"><strong>40%</strong> faster execution via parallelism</div>
+        <div class="proj-stat"><strong>500</strong> automated test scripts</div>
+      </div>
+      <a href="https://github.com/Karthik9630" target="_blank" class="github-btn">
+        <i class="fab fa-github"></i> View on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-play-circle"></i></div>
+        <div class="skill-name">Playwright</div>
+        <div class="skill-tags">
+          <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">POM</span><span class="tag">Parallel runs</span><span class="tag">Locators</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="skill-name">Test Reporting</div>
+        <div class="skill-tags">
+          <span class="tag">Allure</span><span class="tag">HTML reports</span><span class="tag">Screenshots</span><span class="tag">Videos</span><span class="tag">Tracing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-hand-pointer"></i></div>
+        <div class="skill-name">Manual Testing</div>
+        <div class="skill-tags">
+          <span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Smoke</span><span class="tag">Compatibility</span><span class="tag">Ad-hoc</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-plug"></i></div>
+        <div class="skill-name">API Testing</div>
+        <div class="skill-tags">
+          <span class="tag">REST APIs</span><span class="tag">Playwright API</span><span class="tag">Validation</span><span class="tag">Integration</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-tasks"></i></div>
+        <div class="skill-name">Test Management</div>
+        <div class="skill-tags">
+          <span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">STLC</span><span class="tag">Defect lifecycle</span><span class="tag">Test plans</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-sync-alt"></i></div>
+        <div class="skill-name">Agile / Scrum</div>
+        <div class="skill-tags">
+          <span class="tag">Sprint planning</span><span class="tag">Daily stand-ups</span><span class="tag">Retrospectives</span><span class="tag">Scrum</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-header">
+      <span class="section-label">Education &amp; Activities</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <div class="edu-degree">B.Tech (Hons) · Computer Science &amp; Engineering</div>
+        <div class="edu-school">KL University</div>
+        <div class="edu-meta">Aug 2020 – May 2024</div>
+        <div class="edu-cgpa">CGPA: 8.6 / 10</div>
+      </div>
+    </div>
+    <div class="mentor-card">
+      <div class="mentor-icon"><i class="fas fa-users"></i></div>
+      <div>
+        <div class="mentor-role">Student Peer Mentor</div>
+        <div class="mentor-place">KL University &nbsp;·&nbsp; Jul 2022 – Jan 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <div class="avail-section">
+    <div class="avail-banner">
+      <div class="avail-dot"></div>
+      <div class="avail-text">Open to full-time QA Automation roles &mdash; available immediately</div>
+      <a href="mailto:karthikr9630@gmail.com" class="avail-cta">Get in touch</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    Built by <a href="https://linkedin.com/in/rallabandi-karthik" target="_blank">Karthik Rallabandi</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:karthikr9630@gmail.com">karthikr9630@gmail.com</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/Karthik9630" target="_blank">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
